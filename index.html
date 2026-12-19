@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday!</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 25px 15px;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ffd6e7, #d8c8ff);
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    .card {
+        position: relative;
+        z-index: 2;
+        background: white;
+        width: 100%;
+        max-width: 950px;
+        padding: clamp(25px, 5vw, 60px);
+        border-radius: 30px;
+        text-align: center;
+        box-shadow: 0 10px 30px #0002;
+        animation: appear 1.2s ease;
+    }
+
+    h1 {
+        color: #ff5c93;
+        font-size: clamp(24px, 6vw, 30px);
+        line-height: 1.3;
+        margin-top: 0;
+    }
+
+    h2 {
+        color: #444;
+        font-size: clamp(20px, 5vw, 23px);
+        font-style: italic;
+    }
+
+    .cake {
+        font-size: clamp(55px, 15vw, 75px);
+        margin: 15px 0;
+    }
+
+    .vietnamese {
+        color: #555;
+        font-size: clamp(16px, 3.5vw, 19px);
+        line-height: 1.8;
+        text-align: justify;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .chinese {
+        color: #d45c91;
+        font-size: clamp(16px, 4.5vw, 16px);
+        line-height: 1.8;
+        margin-top: 15px;
+        text-align: right;
+    }
+
+    button {
+        background: #ff78a7;
+        color: white;
+        border: none;
+        padding: 14px 25px;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 15px;
+        max-width: 100%;
+        transition: 0.3s;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    button:hover {
+        background: #ff4d89;
+        transform: scale(1.05);
+    }
+
+    button:active {
+        transform: scale(0.96);
+    }
+
+    #birthdayImage {
+        display: none;
+        margin-top: 25px;
+        animation: imageAppear 1s ease;
+    }
+
+    #birthdayImage2 {
+        display: none;
+        margin-top: 25px;
+        animation: imageAppear 1s ease;
+    }
+
+    #birthdayImage img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        border-radius: 18px;
+        box-shadow: 0 5px 20px #0002;
+    }
+
+    #birthdayImage2 img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        border-radius: 18px;
+        box-shadow: 0 5px 20px #0002;
+    }
+
+    .image-text {
+        color: #ff5c93;
+        font-weight: bold;
+        font-size: 18px;
+        margin-top: 15px;
+    }
+
+    .heart {
+        position: fixed;
+        bottom: -40px;
+        pointer-events: none;
+        z-index: 1;
+        font-size: 22px;
+        animation: fly linear forwards;
+    }
+
+    @keyframes fly {
+        to {
+            transform: translateY(-115vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    @keyframes appear {
+        from {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes imageAppear {
+        from {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+/* Giao diện trên điện thoại */
+@media (max-width: 480px) {
+    body {
+        align-items: flex-start;
+        padding: 20px 8px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 100%;
+        padding: 28px 15px;
+        border-radius: 20px;
+    }
+
+    h1 {
+        font-size: 26px;
+        line-height: 1.4;
+    }
+
+    h2 {
+        font-size: 22px;
+        line-height: 1.5;
+    }
+
+    .cake {
+        font-size: 70px;
+        margin: 15px 0;
+    }
+
+    .vietnamese {
+        font-size: 16px;
+        line-height: 1.8;
+        white-space: normal;
+        letter-spacing: 0;
+        text-align: center;
+    }
+
+    .chinese {
+        font-size: 16px;
+        margin-top: 18px;
+    }
+
+    button {
+        width: 100%;
+        max-width: 260px;
+        font-size: 15px;
+        padding: 13px 15px;
+    }
+
+    .image-text {
+        font-size: 19px;
+    }
+}
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+
+/* Giao diện laptop và máy tính */
+@media (min-width: 768px) {
+    body {
+        padding: 40px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 950px;
+        padding: 60px 85px;
+        border-radius: 35px;
+    }
+
+    h1 {
+        font-size: 42px;
+        margin-bottom: 25px;
+    }
+
+    h2 {
+        font-size: 34px;
+        margin: 25px 0;
+    }
+
+    .cake {
+        font-size: 110px;
+        margin: 25px 0;
+    }
+
+    .vietnamese {
+        font-size: clamp(18px, 2vw, 23px);
+        line-height: 1.9;
+        max-width: 100%;
+    }
+
+    .chinese {
+        font-size: 23px;
+        margin-top: 25px;
+    }
+
+    button {
+        font-size: 21px;
+        padding: 18px 40px;
+        margin-top: 25px;
+    }
+
+    .image-text {
+        font-size: 27px;
+    }
+
+    #birthdayImage,
+    #birthdayImage2 {
+        margin-top: 35px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>🎉 HAPPY BIRTHDAY 🎉</h1 >
+
+    <div class="cake">🎂</div>
+
+    <h2> Nguyễn Thị Hoài Ngọc 21/12 </h2>
+
+    <p class="vietnamese">
+        Sinh nhật vui vẻ, tuổi mới bình an <br>
+        Nhan sắc kiêu sa, vạn điều may mắn. <br>
+        Tình duyên như ý, bạc vàng đầy nhà <br>
+        Niềm vui gõ cửa, hạnh phúc nở hoa!
+    </p>
+
+    <p class="chinese">
+        阮亭秋庄
+    </p>
+
+<!-- Nút đầu tiên -->
+<button onclick="showImage()">
+    Nhấn vào đây nhé! 💗
+</button>
+
+<!-- Ảnh thứ nhất và nút thứ hai -->
+<div id="birthdayImage">
+
+    <img
+        src="https://jbagy.me/wp-content/uploads/2025/03/anh-avatar-mung-sinh-nhat-3.jpg"
+        alt="Ảnh chúc mừng sinh nhật"
+    >
+
+    <p class="image-text">
+        💗 生日快乐 💗
+    </p>
+
+    <button onclick="showImage2()">
+        Nghe hết nhạc ấn vào đây nữa nhé! 🎁
+    </button>
+
+</div>
+
+<!-- Ảnh thứ hai -->
+<div id="birthdayImage2">
+
+    <img
+        src="https://jbagy.me/wp-content/uploads/2025/03/anh-sticker-avatar-sinh-nhat-2.jpg"
+        alt="Ảnh chúc mừng sinh nhật"
+    >
+
+</div>
+
+<!-- Trình phát nhạc -->
+<audio id="birthdayMusic" preload="auto">
+    <source src="./lala.mp3" type="audio/mpeg">
+</audio>
+   
+<script>
+// Nút thứ nhất: Hiện ảnh 1 và phát nhạc
+async function showImage() {
+    const image = document.getElementById("birthdayImage");
+    const music = document.getElementById("birthdayMusic");
+
+    image.style.display = "block";
+
+    try {
+        music.volume = 1;
+        await music.play();
+        console.log("Nhạc đang phát thành công!");
+    } catch (error) {
+        console.error("Lỗi phát nhạc:", error);
+        alert("Không thể phát nhạc. Vui lòng thử lại nhé!");
+    }
+
+    image.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+    // Nút thứ hai: Hiện ảnh 2 và dừng nhạc
+    function showImage2() {
+        const image2 = document.getElementById("birthdayImage2");
+        const music = document.getElementById("birthdayMusic");
+
+        image2.style.display = "block";
+
+        // Dừng nhạc và đưa về đầu
+        music.pause();
+        music.currentTime = 0;
+
+        image2.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+
+    // Hiệu ứng trái tim bay
+    function createHeart() {
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        const hearts = ["❤️", "💗", "💕", "🌸"];
+
+        heart.textContent =
+            hearts[Math.floor(Math.random() * hearts.length)];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.animationDuration =
+            (4 + Math.random() * 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 7500);
+    }
+
+    // Điều chỉnh mật độ trái tim
+    const heartInterval =
+        window.innerWidth <= 480 ? 1200 : 800;
+
+    setInterval(createHeart, heartInterval);
+</script>
+
+</body>
+</html>
