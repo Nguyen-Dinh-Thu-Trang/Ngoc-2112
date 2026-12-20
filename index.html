@@ -127,6 +127,16 @@
         box-shadow: 0 5px 20px #0002;
     }
 
+   #birthdayImage2 video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #0002;
+    background: #000;
+}
+
     .image-text {
         color: #ff5c93;
         font-weight: bold;
@@ -334,13 +344,22 @@
 
 </div>
 
-<!-- Ảnh thứ hai -->
+<!-- Video thứ hai -->
 <div id="birthdayImage2">
 
-    <img
-        src="https://jbagy.me/wp-content/uploads/2025/03/anh-sticker-avatar-sinh-nhat-3.jpg"
-        alt="Ảnh chúc mừng sinh nhật"
+    <video
+        id="birthdayVideo"
+        controls
+        playsinline
+        preload="metadata"
     >
+        <source src="./snvv.mp4" type="video/mp4">
+        Trình duyệt không hỗ trợ phát video.
+    </video>
+
+    <p class="image-text">
+        💗 Chúc mừng sinh nhật nhé! 💗
+    </p>
 
 </div>
 
@@ -371,12 +390,14 @@ async function showImage() {
         block: "center"
     });
 }
-    // Nút thứ hai: Hiện ảnh 2 và dừng nhạc
-    function showImage2() {
-        const image2 = document.getElementById("birthdayImage2");
-        const music = document.getElementById("birthdayMusic");
+// Nút thứ hai: Hiện video và dừng nhạc nền
+function showImage2() {
+    const image2 = document.getElementById("birthdayImage2");
+    const music = document.getElementById("birthdayMusic");
+    const video = document.getElementById("birthdayVideo");
 
-        image2.style.display = "block";
+    // Hiện video
+    image2.style.display = "block";
 
         // Dừng nhạc và đưa về đầu
         music.pause();
